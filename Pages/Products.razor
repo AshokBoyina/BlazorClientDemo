@@ -1,0 +1,52 @@
+﻿@page "/products"
+@inject HttpClient http
+@using System.Net.Http.Json;
+<h3>Product List</h3>
+
+@if(products==null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in products)
+            {
+                <tr>
+                    <td>@product.Id</td>
+                    <td>@product.Name</td>
+                    <td>@product.Price</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@code{
+    private List<Product> products;
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            products = await http.GetFromJsonAsync<List<Product>>("api/product");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+
+    public class Product
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public double Price { get; set; }
+    }
+}

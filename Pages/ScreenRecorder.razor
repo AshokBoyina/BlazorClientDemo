@@ -1,0 +1,18 @@
+﻿@page "/screenrecording"
+@inject IJSRuntime JS
+
+<h3>Screen Recorder</h3>
+
+<button @onclick="StartRecording">Start Recording</button>
+<button @onclick="StopRecording">Stop & Upload</button>
+
+@code {
+    private async Task StartRecording() =>
+        await JS.InvokeVoidAsync("startScreenRecording");
+
+    private async Task StopRecording()
+    {
+        var blob = await JS.InvokeAsync<IJSObjectReference>("stopScreenRecording");
+        await JS.InvokeVoidAsync("uploadBlob", blob, "screenrecord.webm");
+    }
+}
